@@ -6,3 +6,4 @@ stats.html
 .DS_Store
 .env
 .env.local
+/graft/
