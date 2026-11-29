@@ -1,6 +1,4 @@
 /**
- * Generates `src/core/languages.generated.ts` from GitHub Linguist's data files.
- *
  * Run with `pnpm gen:languages`. The output is committed so the extension never has to
  * fetch language data at runtime.
  *
@@ -127,8 +125,8 @@ function pickLanguage(extension: string, candidates: Candidate[]): string {
 }
 
 /**
- * Strips comments and blank lines from a Linguist regex list. The patterns are Ruby
- * regexes, but the ones Linguist ships use only syntax that is also valid in JavaScript.
+ * The patterns are Ruby regexes, but the ones Linguist ships use only syntax that is also
+ * valid in JavaScript.
  */
 function cleanPatterns(patterns: string[]): string[] {
   return patterns.filter((pattern) => typeof pattern === 'string' && pattern.length > 0);
@@ -178,7 +176,6 @@ async function main() {
 
   const vendorPatterns = cleanPatterns(vendor);
 
-  // Validate every pattern compiles under the JavaScript engine before shipping it.
   for (const pattern of vendorPatterns) {
     try {
       new RegExp(pattern);

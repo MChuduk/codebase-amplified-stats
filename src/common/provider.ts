@@ -1,8 +1,6 @@
 import type { ProviderId, RepoRef, TreeEntry } from './repo';
 
 /**
- * What a code host has to provide for the counting engine to work against it.
- *
  * This interface deliberately describes only what an implementation actually needs today:
  * guessing at what GitLab or Bitbucket might want would produce an abstraction fitted to
  * nothing. Widen it when a second host arrives and shows what is really different.

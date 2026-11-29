@@ -1,6 +1,4 @@
 /**
- * How a repository is named, whichever host it lives on.
- *
  * Adding a host means adding to `ProviderId` and to the registry it keys; TypeScript then
  * points at every place that has to learn about it.
  */

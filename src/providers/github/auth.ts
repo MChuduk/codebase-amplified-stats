@@ -23,7 +23,6 @@ export function isConfigured(): boolean {
   return CLIENT_ID.length > 0;
 }
 
-/** Step 1: ask GitHub for a code the user will enter. */
 export async function requestDeviceCode(): Promise<DeviceCode> {
   if (!isConfigured()) {
     throw new AuthError(
@@ -68,10 +67,7 @@ export async function requestDeviceCode(): Promise<DeviceCode> {
   };
 }
 
-/**
- * Step 2: poll until the user authorises, declines, or the code expires.
- * Honours GitHub's `slow_down` backoff instruction — ignoring it gets the app blocked.
- */
+/** Honours GitHub's `slow_down` backoff instruction — ignoring it gets the app blocked. */
 export async function pollForToken(
   device: DeviceCode,
   options: { signal?: AbortSignal } = {},

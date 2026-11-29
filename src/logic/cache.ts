@@ -4,8 +4,6 @@ import type { FileResult } from './aggregate';
 import type { LineStats, RepoStats } from './interfaces';
 
 /**
- * Two-level cache.
- *
  * `blobStats` is keyed by Git blob SHA, a hash of the file's *contents*, which makes it
  * valid across commits, branches and even forks. Since the archive is fetched whole it
  * saves no bandwidth — it saves counting, and lets a fully covered commit skip the
@@ -19,11 +17,9 @@ const DB_VERSION = 3;
 
 /** Blob entries older than this are evicted; they cost nothing to recompute. */
 const BLOB_TTL_MS = 90 * 24 * 60 * 60 * 1000;
-/** Above this many blob entries, the oldest are trimmed on the next cleanup. */
 const MAX_BLOB_ENTRIES = 200_000;
 
 export interface BlobStatsRecord {
-  /** Git blob SHA. */
   sha: string;
   stats: LineStats;
   /** Language at count time; a re-detection may disagree, so it is stored, not assumed. */
@@ -36,7 +32,6 @@ export interface BlobStatsRecord {
   binary?: true;
 }
 
-/** Placeholder stats for a binary blob, which contributes nothing to any total. */
 const NO_STATS: LineStats = { total: 0, blank: 0, comment: 0, code: 0 };
 
 interface CacheSchema extends DBSchema {
@@ -142,7 +137,6 @@ export async function putBlobStats(results: FileResult[]): Promise<void> {
   await transaction.done;
 }
 
-/** Records blobs that turned out to be binary, so they are never decoded again. */
 export async function putBinaryBlobs(shas: string[]): Promise<void> {
   if (shas.length === 0) return;
 
@@ -203,7 +197,6 @@ export async function putRepoRun(stats: RepoStats): Promise<void> {
   });
 }
 
-/** Drops stale and surplus entries. Cheap enough to run after each completed job. */
 export async function cleanup(): Promise<void> {
   const database = await db();
   const cutoff = Date.now() - BLOB_TTL_MS;

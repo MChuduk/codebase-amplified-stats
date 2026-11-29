@@ -13,7 +13,6 @@ export function filenameOf(path: string): string {
   return path.slice(path.lastIndexOf('/') + 1);
 }
 
-/** Null for anything Linguist does not recognise. */
 export function detectLanguage(path: string): string | null {
   const byFilename = FILENAMES[filenameOf(path)];
   if (byFilename) return byFilename;

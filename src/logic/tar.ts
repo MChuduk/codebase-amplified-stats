@@ -9,7 +9,6 @@
 
 const BLOCK = 512;
 
-/** Where the fields we need live inside a header block. */
 const NAME_OFFSET = 0;
 const NAME_LENGTH = 100;
 const SIZE_OFFSET = 124;
@@ -45,8 +44,6 @@ export class TarError extends Error {
 }
 
 /**
- * Reads a gzipped tar from a byte stream, handing each regular file to `onEntry`.
- *
  * Hosts wrap everything in a single top-level directory — `{repo}-{sha}/` on GitHub,
  * `{repo}-{sha}-{sha}/` on GitLab — so that leading component is stripped and paths line
  * up with the ones from the tree listing.

@@ -15,8 +15,8 @@ function emptyStats(): LineStats & { files: number; bytes: number } {
 }
 
 /**
- * Adds `from` into `into`. A null comment count is contagious: once any file in a
- * language has no comment data, the language total cannot claim one.
+ * A null comment count is contagious: once any file in a language has no comment data,
+ * the language total cannot claim one.
  */
 function accumulate(
   into: LineStats & { files: number; bytes: number },

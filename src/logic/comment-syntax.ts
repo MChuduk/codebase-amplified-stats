@@ -6,7 +6,6 @@
  * their comment count is reported as unknown rather than guessed at.
  */
 
-/** A string delimiter pair that may span lines. */
 export interface MultilineDelimiter {
   open: string;
   close: string;
@@ -34,7 +33,6 @@ export interface CommentSyntax {
    * but only when the line has no code before them, so `x = """a"""` stays code.
    */
   docStrings?: MultilineDelimiter[];
-  /** True when block comments may nest, as in Rust and Swift. */
   nestedBlocks?: boolean;
   /**
    * Rust-style raw strings: `r"…"`, `r#"…"#`, `r##"…"##`. The hash count chooses the

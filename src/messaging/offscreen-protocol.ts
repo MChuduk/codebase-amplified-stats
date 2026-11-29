@@ -3,8 +3,6 @@ import type { FileResult } from '../logic/aggregate';
 import type { CountFailure } from '../logic/counter';
 import type { CountableFile } from '../logic/interfaces';
 
-/** Messages between the background service worker and the offscreen worker host. */
-
 export interface OffscreenRequest {
   target: 'offscreen';
   kind: 'count';
@@ -29,8 +27,6 @@ export type OffscreenResponse =
   | { kind: 'failed'; message: string };
 
 /**
- * Progress pushed from the offscreen document back to the background worker.
- *
  * Counted files ride along in batches rather than waiting for the job to end, so the
  * panel fills in as the run goes and nothing is lost if it is cut short. The background
  * acknowledges each one, which keeps batches ordered and stops the host running ahead.

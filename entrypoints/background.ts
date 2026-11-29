@@ -120,8 +120,6 @@ async function handle(request: Request): Promise<unknown> {
 type Resolved = Awaited<ReturnType<typeof resolveUncached>>;
 
 /**
- * Short-lived cache of resolved repositories.
- *
  * Each resolve costs three API requests. Without this, every re-mount of the panel — and
  * the host re-renders its sidebar often — spent three again, all to learn the same commit
  * SHA over and over.
@@ -157,7 +155,6 @@ function resolve(repo: RepoRef, token: string): Promise<Resolved> {
   return value;
 }
 
-/** Resolves a repository to a commit and the list of files worth counting. */
 async function resolveUncached(repo: RepoRef, token: string) {
   const provider = providerFor(repo.provider);
   let branch = repo.ref;

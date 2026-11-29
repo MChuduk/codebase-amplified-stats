@@ -15,17 +15,13 @@ import type { CountableFile, LineStats } from './interfaces';
  */
 
 interface ParserState {
-  /** Closing token we are waiting for inside a block comment, if any. */
   blockCloser: string | null;
   /** Matching opener, needed to detect nesting. */
   blockOpener: string | null;
-  /** Nesting depth for languages whose block comments nest. */
   blockDepth: number;
-  /** Closing token for an open multi-line string. */
   stringCloser: string | null;
   /** True when the open multi-line string is a docstring and counts as a comment. */
   stringIsDoc: boolean;
-  /** True when the open multi-linяe string ignores escape sequences. */
   stringIsRaw: boolean;
 }
 
@@ -54,13 +50,9 @@ interface Opener {
   raw: boolean;
 }
 
-/** Matches the opening of a Rust raw string: `r"`, `r#"`, `r##"`, and so on. */
 const RUST_RAW_STRING = /^r(#*)"/;
 
-/**
- * Recognises a Rust raw string at `index`, returning the delimiter that closes it. The
- * hash count is variable, so this cannot live in the fixed delimiter table.
- */
+/** The hash count is variable, so this cannot live in the fixed delimiter table. */
 function rustRawStringAt(line: string, index: number): Opener | null {
   if (line[index] !== 'r') return null;
 
@@ -81,8 +73,7 @@ function rustRawStringAt(line: string, index: number): Opener | null {
 }
 
 /**
- * Finds the longest token starting at `index`, across every kind of opener. Longest
- * match is essential where one token prefixes another — Lua's `--` and `--[[`, or
+ * Longest match is essential where one token prefixes another — Lua's `--` and `--[[`, or
  * Python's `"` and `"""`.
  */
 function longestOpener(line: string, index: number, syntax: CommentSyntax): Opener | null {
@@ -134,7 +125,6 @@ function scanLine(
   let i = 0;
 
   while (i < line.length) {
-    // Inside a block comment: everything belongs to the comment until the closer.
     if (state.blockCloser) {
       hasComment = true;
 
@@ -159,7 +149,6 @@ function scanLine(
       continue;
     }
 
-    // Inside a multi-line string: code, unless it is a docstring.
     if (state.stringCloser) {
       if (state.stringIsDoc) hasComment = true;
       else hasCode = true;
@@ -302,7 +291,6 @@ export class LineCounter {
   }
 
   private countLine(rawLine: string): void {
-    // Strip the CR of CRLF endings so it does not count as content.
     const line = rawLine.endsWith('\r') ? rawLine.slice(0, -1) : rawLine;
     this.total += 1;
 
@@ -323,8 +311,6 @@ export class LineCounter {
     else this.comment += 1;
   }
 }
-
-/* ---------- Counting a file's bytes ---------- */
 
 const NUL_SCAN_BYTES = 8192;
 

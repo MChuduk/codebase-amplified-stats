@@ -18,7 +18,6 @@ interface Rule {
     language: string;
     /** Extensions whose presence anywhere in the repo implies this language. */
     extensions?: string[];
-    /** Exact filenames whose presence implies this language. */
     filenames?: string[];
   }>;
   fallback: string;
@@ -128,7 +127,6 @@ export interface DisambiguationResult {
   notes: DisambiguationNote[];
 }
 
-/** Returns the same files, with `language` corrected wherever a rule applied. */
 export function disambiguate(files: CountableFile[]): DisambiguationResult {
   const presentExtensions = new Set<string>();
   const presentFilenames = new Set<string>();

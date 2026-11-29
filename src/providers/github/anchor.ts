@@ -48,7 +48,6 @@ function byLanguageSearchLink(): Element | null {
   return null;
 }
 
-/** The Languages section, which the panel is inserted after. */
 export function findAnchor(repo: RepoRef): Element | null {
   const repoPath = document.querySelector<HTMLAnchorElement>('a#code-view-repo-link')?.pathname;
   if (
@@ -73,8 +72,8 @@ export function findAnchor(repo: RepoRef): Element | null {
 }
 
 /**
- * Waits for the Languages section to appear. GitHub renders the sidebar asynchronously
- * after Turbo navigations, so it is usually absent when the content script first runs.
+ * GitHub renders the sidebar asynchronously after Turbo navigations, so it is usually
+ * absent when the content script first runs.
  */
 export function waitForAnchor(
   repo: RepoRef,

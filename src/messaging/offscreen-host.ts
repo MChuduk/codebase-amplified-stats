@@ -65,10 +65,7 @@ export class CountJobError extends Error {
   }
 }
 
-/**
- * Runs a counting job in the offscreen document, forwarding progress and results as they
- * arrive. A branch switch can start a second job while the previous one is finishing.
- */
+/** A branch switch can start a second job while the previous one is finishing. */
 export async function runCountJob(options: CountJobOptions): Promise<CountJobResult> {
   const jobId = crypto.randomUUID();
 

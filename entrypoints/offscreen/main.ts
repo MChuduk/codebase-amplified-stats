@@ -11,8 +11,6 @@ import { providerFor } from '../../src/providers/registry';
 import type { CountableFile } from '../../src/logic/interfaces';
 
 /**
- * Host page for the counting workers.
- *
  * This exists because an MV3 service worker cannot call `new Worker()`, and would in any
  * case risk being torn down mid-run. The offscreen document stays alive for exactly as
  * long as the job does. It also downloads and unpacks the archive, handing workers only
@@ -24,7 +22,6 @@ const MAX_WORKERS = 8;
 /** Unpacked bytes handed to workers but not yet counted. Caps memory on a large archive. */
 const MAX_INFLIGHT_BYTES = 32 * 1024 * 1024;
 
-/** How often counted files are shipped back to the background worker. */
 const FLUSH_INTERVAL_MS = 500;
 
 browser.runtime.onMessage.addListener(
@@ -137,12 +134,6 @@ async function runTarballJob(
 
 type BlobDone = (result: FileResult | null, error?: string) => void;
 
-/**
- * A pool of counting workers fed one unpacked file at a time.
- *
- * Work goes to whichever worker has the least outstanding, and `settle` gives the
- * producer a way to wait for the pool to drain below a byte budget.
- */
 class CounterPool {
   private readonly workers: Worker[];
   private readonly load: number[];
@@ -213,11 +204,7 @@ class CounterPool {
   }
 }
 
-/* ---------- Reporting ---------- */
-
 /**
- * Batches counted files back to the background worker.
- *
  * Sends are chained rather than fired off, so batches arrive in the order they were
  * produced and the final one has definitely landed before the job reports completion.
  */
@@ -245,7 +232,6 @@ class Reporter {
     this.flush();
   }
 
-  /** Sends the last batch and waits for every send to have been taken. */
   finish(): Promise<void> {
     this.flush();
     return this.chain;

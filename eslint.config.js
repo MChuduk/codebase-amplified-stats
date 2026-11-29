@@ -41,7 +41,6 @@ export default tseslint.config(
   },
 
   {
-    // Node scripts and config, not browser code.
     files: ['scripts/**/*.ts', 'eslint.config.js', 'wxt.config.ts'],
     languageOptions: { globals: globals.node },
   },

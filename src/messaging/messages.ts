@@ -2,8 +2,6 @@ import type { RepoRef } from '../common';
 import type { RepoStats } from '../logic/interfaces';
 
 /**
- * Message contract between the content script and the background service worker.
- *
  * Cache maintenance uses `sendMessage`. Counting uses a long-lived port instead: it streams
  * progress back, and an open port keeps the service worker from being torn down
  * mid-run — an ordinary `sendMessage` round trip does not.
@@ -56,8 +54,6 @@ export async function sendRequest<T>(request: Request): Promise<Response<T>> {
     };
   }
 }
-
-/* ---------- Port protocol for the counting job ---------- */
 
 export const ANALYZE_PORT = 'analyze';
 
